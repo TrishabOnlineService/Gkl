@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091d21"><title>Gangarampur Ka Ladka</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#1c5254,#0a1e23 70%);color:#fff0c9;font:16px/1.6 system-ui,sans-serif}main{width:min(90vw,550px);padding:25px}h1{font:bold clamp(35px,7vw,64px)/1.03 system-ui,sans-serif;margin:10px 0 24px;letter-spacing:-.04em}small{letter-spacing:.13em;color:#7aedd0}p{color:#d1e4dd}progress{width:100%;accent-color:#ffcb58}button{padding:12px 24px;font:inherit;font-weight:bold;border:none;border-radius:8px;background:#ffcb58;color:#0c2627}
+</style></head><body><main><small>গঙ্গারামপুর &nbsp; / &nbsp; দক্ষিণ দিনাজপুর</small>
+<h1>Gangarampur<br>Ka Ladka</h1><progress></progress><p id="msg">খেলার ফাইল প্রস্তুত হচ্ছে…</p>
+<noscript>খেলতে JavaScript চালু করুন।</noscript><button hidden onclick="location.replace(new URL('./',location.href))">আবার চেষ্টা করুন</button></main>
+<script>
+(async()=>{
+  const fail=text=>{document.querySelector('progress').hidden=true;document.querySelector('button').hidden=false;document.querySelector('#msg').textContent=text};
+  if(!window.isSecureContext||!navigator.serviceWorker||!crypto.subtle||location.protocol==='file:'){
+    return fail('গেমটি HTTPS ওয়েবসাইট থেকে Chrome, Edge বা Safari ব্রাউজারে খুলুন।');
+  }
+  if(new URL(location.href).searchParams.has('reload')){
+    return fail('গেমের ডেটা লোড হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।');
+  }
+  try{
+    const reg=await navigator.serviceWorker.register('./runtime.js',{scope:'./',updateViaCache:'none'});
+    const worker=reg.installing||reg.waiting;
+    if(worker) await new Promise((resolve,reject)=>{
+      const check=()=>{if(worker.state==='activated')resolve();else if(worker.state==='redundant')reject(Error('Install failed'))};
+      worker.addEventListener('statechange',check);check();
+    });
+    await navigator.serviceWorker.ready;
+    location.replace(new URL('./play/index.html',location.href));
+  }catch(e){fail('গেমের ডেটা খোলা যায়নি। ইন্টারনেট ও ব্রাউজারের স্টোরেজ দেখে আবার চেষ্টা করুন।')}
+})();
+</script></body></html>
